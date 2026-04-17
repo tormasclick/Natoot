@@ -44,12 +44,17 @@ const SLIDES = [
 
 function HeroSlider() {
   const [i, setI] = useState(0);
+  
   useEffect(() => {
     const t = setInterval(() => setI((x) => (x + 1) % SLIDES.length), 6000);
     return () => clearInterval(t);
   }, []);
+  
+  const nextSlide = () => setI((i + 1) % SLIDES.length);
+  const prevSlide = () => setI((i - 1 + SLIDES.length) % SLIDES.length);
+  
   return (
-    <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
+    <section className="relative h-[80vh] min-h-[550px] w-full overflow-hidden">
       {SLIDES.map((s, idx) => (
         <div
           key={idx}
@@ -60,17 +65,17 @@ function HeroSlider() {
         </div>
       ))}
 
-      <div className="container-x relative z-10 flex h-full flex-col justify-center text-white">
+      <div className="container-x relative z-10 flex h-full flex-col items-center justify-center text-white">
         {SLIDES.map((s, idx) => (
-          <div key={idx} className={`max-w-3xl ${idx === i ? "block animate-fade-up" : "hidden"}`}>
+          <div key={idx} className={`max-w-4xl text-center ${idx === i ? "block animate-fade-up" : "hidden"}`}>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] backdrop-blur">
               <i className="fa-solid fa-sparkles text-[var(--accent-glow)]" /> {s.eyebrow}
             </span>
             <h1 className="mt-6 whitespace-pre-line text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
               {s.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-base font-light text-white/90 sm:text-lg">{s.subtitle}</p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <p className="mt-6 max-w-3xl text-base font-light text-white/90 sm:text-lg">{s.subtitle}</p>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <a href="https://wa.me/254726064147" target="_blank" rel="noreferrer" className="btn-accent">
                 <i className="fa-brands fa-whatsapp text-lg" /> Chat on WhatsApp
               </a>
@@ -79,7 +84,7 @@ function HeroSlider() {
               </Link>
             </div>
 
-            <div className="mt-10 flex flex-wrap gap-6 text-sm font-light text-white/85">
+            <div className="mt-10 flex flex-wrap justify-center gap-6 text-sm font-light text-white/85">
               <span className="inline-flex items-center gap-2"><i className="fa-solid fa-location-dot text-[var(--accent-glow)]" /> Kakuma · Lodwar · Nairobi</span>
               <span className="inline-flex items-center gap-2"><i className="fa-solid fa-people-group text-[var(--accent-glow)]" /> Trained Professional Teams</span>
               <span className="inline-flex items-center gap-2"><i className="fa-solid fa-shield-halved text-[var(--accent-glow)]" /> Eco-Friendly Products</span>
@@ -87,6 +92,24 @@ function HeroSlider() {
           </div>
         ))}
       </div>
+
+      {/* Left Navigation Button */}
+      <button
+        onClick={prevSlide}
+        className="absolute left-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/20 p-3 text-white backdrop-blur transition-all hover:bg-white/30 hover:scale-110 md:left-8"
+        aria-label="Previous slide"
+      >
+        <i className="fa-solid fa-chevron-left text-xl" />
+      </button>
+
+      {/* Right Navigation Button */}
+      <button
+        onClick={nextSlide}
+        className="absolute right-4 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/20 p-3 text-white backdrop-blur transition-all hover:bg-white/30 hover:scale-110 md:right-8"
+        aria-label="Next slide"
+      >
+        <i className="fa-solid fa-chevron-right text-xl" />
+      </button>
 
       {/* Dots */}
       <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-3">

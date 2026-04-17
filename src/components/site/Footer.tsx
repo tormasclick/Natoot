@@ -1,9 +1,9 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import logo from "@/assets/natoot-logo.png";
 
 export function Footer() {
   return (
-    <footer className="relative mt-24 overflow-hidden text-white" style={{ background: "linear-gradient(135deg, oklch(0.20 0.08 274), oklch(0.30 0.12 274))" }}>
+    <footer className="relative mt-24 overflow-hidden text-white" style={{ background: "linear-gradient(135deg, #1a1a2e, #2a2f66)" }}>
       <div className="absolute inset-0 opacity-30" style={{ background: "var(--gradient-mesh)" }} />
       <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
@@ -21,7 +21,7 @@ export function Footer() {
               { icon: "fa-x-twitter", href: "#" },
               { icon: "fa-linkedin-in", href: "#" },
             ].map((s) => (
-              <a key={s.icon} href={s.href} aria-label="social" className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-[var(--accent)] hover:scale-110">
+              <a key={s.icon} href={s.href} aria-label="social" className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition-all hover:bg-[var(--accent)] hover:scale-110">
                 <i className={`fa-brands ${s.icon}`} />
               </a>
             ))}
@@ -40,7 +40,7 @@ export function Footer() {
               { to: "/contact", label: "Contact" },
             ].map((l) => (
               <li key={l.to}>
-                <Link to={l.to} className="inline-flex items-center gap-2 transition hover:text-[var(--accent-glow)]">
+                <Link to={l.to} className="inline-flex items-center gap-2 transition-all hover:text-[var(--accent)]">
                   <i className="fa-solid fa-angle-right text-[var(--accent)]" /> {l.label}
                 </Link>
               </li>
@@ -62,18 +62,18 @@ export function Footer() {
           <ul className="mt-5 space-y-4 text-sm font-light text-white/85">
             <li className="flex items-start gap-3">
               <span className="mt-0.5 grid h-9 w-9 flex-none place-items-center rounded-xl bg-[var(--accent)]"><i className="fa-solid fa-phone" /></span>
-              <a href="tel:+254726064147" className="hover:text-white">+254 726 064 147</a>
+              <a href="tel:+254726064147" className="transition-all hover:text-white">+254 726 064 147</a>
             </li>
             <li className="flex items-start gap-3">
               <span className="mt-0.5 grid h-9 w-9 flex-none place-items-center rounded-xl bg-[var(--accent)]"><i className="fa-solid fa-envelope" /></span>
-              <a href="mailto:natootcfms21@gmail.com" className="hover:text-white break-all">natootcfms21@gmail.com</a>
+              <a href="mailto:natootcfms21@gmail.com" className="transition-all hover:text-white break-all">natootcfms21@gmail.com</a>
             </li>
             <li className="flex items-start gap-3">
               <span className="mt-0.5 grid h-9 w-9 flex-none place-items-center rounded-xl bg-[var(--accent)]"><i className="fa-solid fa-location-dot" /></span>
               <span>Kakuma · Lodwar · Nairobi, Kenya</span>
             </li>
           </ul>
-          <a href="https://wa.me/254726064147" target="_blank" rel="noreferrer" className="btn-accent mt-6 text-sm">
+          <a href="https://wa.me/254726064147" target="_blank" rel="noreferrer" className="btn-accent mt-6 inline-flex text-sm">
             <i className="fa-brands fa-whatsapp text-lg" /> Chat on WhatsApp
           </a>
         </div>
@@ -82,7 +82,6 @@ export function Footer() {
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-xs font-light text-white/70 md:flex-row">
           <p>© {new Date().getFullYear()} NATOOT Cleaning &amp; Facility Management Services. All rights reserved.</p>
-          <p>Crafted with <i className="fa-solid fa-heart text-[var(--accent-glow)]" /> in Kenya</p>
         </div>
       </div>
     </footer>

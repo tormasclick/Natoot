@@ -23,31 +23,6 @@ function NotFoundComponent() {
   );
 }
 
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NATOOT Cleaning & Facility Management Services | Kakuma · Lodwar · Nairobi" },
-      { name: "description", content: "Professional cleaning and facility management services across Kakuma, Lodwar and Nairobi, Kenya. Trusted by residential, commercial and institutional clients." },
-      { name: "author", content: "NATOOT" },
-      { name: "theme-color", content: "#393f88" },
-      { property: "og:title", content: "NATOOT Cleaning & Facility Management Services | Kakuma · Lodwar · Nairobi" },
-      { property: "og:description", content: "Professional cleaning and facility management services across Kakuma, Lodwar and Nairobi, Kenya. Trusted by residential, commercial and institutional clients." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "NATOOT Cleaning & Facility Management Services | Kakuma · Lodwar · Nairobi" },
-      { name: "twitter:description", content: "Professional cleaning and facility management services across Kakuma, Lodwar and Nairobi, Kenya. Trusted by residential, commercial and institutional clients." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/07df4e3f-ce83-43ad-9825-4f1981f7e7a5/id-preview-e036428b--6240a8d2-e828-4f61-9744-6ebfceeb8e56.lovable.app-1776430316431.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/07df4e3f-ce83-43ad-9825-4f1981f7e7a5/id-preview-e036428b--6240a8d2-e828-4f61-9744-6ebfceeb8e56.lovable.app-1776430316431.png" },
-    ],
-    links: [{ rel: "stylesheet", href: appCss }],
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-  notFoundComponent: NotFoundComponent,
-});
-
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -69,3 +44,32 @@ function RootComponent() {
     </div>
   );
 }
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { title: "NATOOT Cleaning & Facility Management Services | Kakuma · Lodwar · Nairobi" },
+      { name: "description", content: "Professional cleaning and facility management services across Kakuma, Lodwar and Nairobi, Kenya. Trusted by residential, commercial and institutional clients." },
+      { name: "author", content: "NATOOT" },
+      { name: "theme-color", content: "#393f88" },
+      { property: "og:title", content: "NATOOT Cleaning & Facility Management Services | Kakuma · Lodwar · Nairobi" },
+      { property: "og:description", content: "Professional cleaning and facility management services across Kakuma, Lodwar and Nairobi, Kenya. Trusted by residential, commercial and institutional clients." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "NATOOT Cleaning & Facility Management Services | Kakuma · Lodwar · Nairobi" },
+      { name: "twitter:description", content: "Professional cleaning and facility management services across Kakuma, Lodwar and Nairobi, Kenya. Trusted by residential, commercial and institutional clients." },
+      { property: "og:image", content: "/og-image.png" },
+      { name: "twitter:image", content: "/og-image.png" },
+    ],
+    links: [
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
+      { rel: "stylesheet", href: appCss },
+    ],
+  }),
+  shellComponent: RootShell,
+  component: RootComponent,
+  notFoundComponent: NotFoundComponent,
+});
