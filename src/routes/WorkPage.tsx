@@ -247,3 +247,44 @@ export default function WorkPage() {
     </div>
   );
 }
+
+      {/* Team in Action - Staff at Work Gallery */}
+      <section className="bg-secondary/60 py-20">
+        <div className="container-x">
+          <div className="text-center reveal">
+            <span className="section-eyebrow">Our Team in Action</span>
+            <h2 className="heading-display mt-4">Professional Staff <span className="text-gradient-accent">At Work</span></h2>
+            <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">
+              Our trained professionals in branded uniforms delivering excellence across all services
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "Professional Cleaning", icon: "fa-broom", desc: "Office and residential cleaning", placeholder: true },
+              { title: "Facility Management", icon: "fa-wrench", desc: "Plumbing, electrical, carpentry", placeholder: true },
+              { title: "Airstrip Operations", icon: "fa-plane", desc: "UNHAS ground operations", placeholder: true },
+              { title: "Sanitary & Hygiene", icon: "fa-trash-alt", desc: "Waste management services", placeholder: true },
+              { title: "Gardening & Landscaping", icon: "fa-leaf", desc: "Grounds maintenance", placeholder: true },
+              { title: "Catering Services", icon: "fa-utensils", desc: "Institutional catering", placeholder: true },
+              { title: "Car Wash", icon: "fa-car", desc: "Vehicle cleaning", placeholder: true },
+              { title: "Laundry Services", icon: "fa-tshirt", desc: "Guest house laundry", placeholder: true },
+            ].map((service, i) => (
+              <div key={service.title} className="fancy-card text-center p-6 reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+                <div className="icon-chip mx-auto !h-16 !w-16">
+                  <i className={`fa-solid ${service.icon} text-2xl`} />
+                </div>
+                <h3 className="mt-4 font-semibold">{service.title}</h3>
+                <p className="mt-2 text-xs text-muted-foreground">{service.desc}</p>
+                <div className="mt-3 text-[10px] text-[var(--accent)]">
+                  <i className="fa-regular fa-image" /> Photo coming soon
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-8">
+            <p className="text-sm text-muted-foreground">
+              <i className="fa-solid fa-camera" /> Professional team photos in branded uniforms coming soon
+            </p>
+          </div>
+        </div>
+      </section>

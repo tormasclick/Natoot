@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useReveal } from "@/components/site/useReveal";
 import { HeroSection } from "@/components/HeroSection";
 import team1 from "@/assets/team-1.png";
-import heroAbout from "@/assets/images/team-management.jpeg";
+import heroAbout from "@/assets/images/team-field.jpeg";
 
 export default function AboutPage() {
   useReveal();
@@ -104,29 +104,69 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Credentials */}
+      {/* Leadership Team Section */}
       <section className="bg-secondary/60 py-20">
         <div className="container-x">
           <div className="text-center reveal">
-            <span className="section-eyebrow">Registered & Certified</span>
-            <h2 className="heading-display mt-4">Our Credentials</h2>
+            <span className="section-eyebrow">Our Leadership</span>
+            <h2 className="heading-display mt-4">Meet Our <span className="text-gradient-accent">Management Team</span></h2>
+            <p className="mt-4 max-w-2xl mx-auto text-muted-foreground">
+              Experienced professionals dedicated to delivering excellence in facility management
+            </p>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { icon: "fa-certificate", label: "Registration No.", value: "BN-DBC5Y57" },
-              { icon: "fa-building", label: "Established", value: "27th November 2019" },
-              { icon: "fa-users", label: "Staff Strength", value: "50+ Trained Professionals" },
-              { icon: "fa-clock", label: "Experience", value: "15+ Years" },
-            ].map((cred, i) => (
-              <div key={cred.label} className="fancy-card text-center reveal" style={{ transitionDelay: `${i * 70}ms` }}>
-                <div className={i % 2 === 0 ? "icon-chip mx-auto" : "icon-chip-accent mx-auto"}>
-                  <i className={`fa-solid ${cred.icon} text-xl`} />
-                </div>
-                <div className="mt-4 text-xs uppercase text-muted-foreground">{cred.label}</div>
-                <div className="text-base font-bold text-[var(--primary)] mt-1">{cred.value}</div>
+          <div className="mt-12 grid gap-8 md:grid-cols-3">
+            <div className="fancy-card reveal text-center">
+              <div className="icon-chip-accent mx-auto !h-20 !w-20">
+                <i className="fa-solid fa-user-tie text-3xl" />
               </div>
-            ))}
+              <h3 className="mt-6 text-xl font-bold">Alex Methodius Epem Ekuwam</h3>
+              <p className="text-sm text-[var(--accent)] font-semibold">Group Managing Director / CEO</p>
+              <div className="mt-2 inline-block px-3 py-1 bg-secondary rounded-full text-xs">15+ Years Experience</div>
+              <p className="mt-4 text-sm text-muted-foreground">Over 15 years in commercial cleaning and facility management. Leads strategic direction and oversees all operations.</p>
+            </div>
+            <div className="fancy-card reveal text-center">
+              <div className="icon-chip mx-auto !h-20 !w-20">
+                <i className="fa-solid fa-user text-3xl" />
+              </div>
+              <h3 className="mt-6 text-xl font-bold">Maureen Arot Ekal</h3>
+              <p className="text-sm text-[var(--accent)] font-semibold">Board Member / Operations Director</p>
+              <div className="mt-2 inline-block px-3 py-1 bg-secondary rounded-full text-xs">Strategic Leadership</div>
+              <p className="mt-4 text-sm text-muted-foreground">Responsible for operational excellence, client relations, and service delivery standards.</p>
+            </div>
+            <div className="fancy-card reveal text-center">
+              <div className="icon-chip mx-auto !h-20 !w-20">
+                <i className="fa-solid fa-user text-3xl" />
+              </div>
+              <h3 className="mt-6 text-xl font-bold">Seline Akai Esinyen</h3>
+              <p className="text-sm text-[var(--accent)] font-semibold">Board Member / Compliance Director</p>
+              <div className="mt-2 inline-block px-3 py-1 bg-secondary rounded-full text-xs">Compliance & Quality</div>
+              <p className="mt-4 text-sm text-muted-foreground">Oversees regulatory compliance, quality assurance, and corporate governance.</p>
+            </div>
           </div>
+        </div>
+      </section>
+
+      {/* Credentials */}
+      <section className="container-x py-20">
+        <div className="text-center reveal">
+          <span className="section-eyebrow">Registered & Certified</span>
+          <h2 className="heading-display mt-4">Our Credentials</h2>
+        </div>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: "fa-certificate", label: "Registration No.", value: "BN-DBC5Y57" },
+            { icon: "fa-building", label: "Established", value: "27th November 2019" },
+            { icon: "fa-users", label: "Staff Strength", value: "50+ Trained Professionals" },
+            { icon: "fa-clock", label: "Experience", value: "15+ Years" },
+          ].map((cred, i) => (
+            <div key={cred.label} className="fancy-card text-center reveal" style={{ transitionDelay: `${i * 70}ms` }}>
+              <div className={i % 2 === 0 ? "icon-chip mx-auto" : "icon-chip-accent mx-auto"}>
+                <i className={`fa-solid ${cred.icon} text-xl`} />
+              </div>
+              <div className="mt-4 text-xs uppercase text-muted-foreground">{cred.label}</div>
+              <div className="text-base font-bold text-[var(--primary)] mt-1">{cred.value}</div>
+            </div>
+          ))}
         </div>
       </section>
     </div>

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useReveal } from "@/components/site/useReveal";
 import { HeroSection } from "@/components/HeroSection";
 import heroServices from "@/assets/images/hero-slider-team.jpeg";
+import serviceAirstrip from "@/assets/images/work/service-airstrip.jpeg";
 
 const SERVICE_CATEGORIES = [
   {
@@ -52,6 +53,17 @@ const SERVICE_CATEGORIES = [
       { name: "Laundry Services", desc: "Professional laundry for guest houses and institutions." },
       { name: "Supply of Cleaning Materials", desc: "Quality detergents, chemicals and equipment." },
     ]
+  },
+  {
+    title: "Airstrip & Aviation Services",
+    icon: "fa-plane",
+    gradient: "brand",
+    services: [
+      { name: "Airstrip Grounds Operations", desc: "Runway maintenance, bush clearing, FOD removal, and grounds management for UNHAS operations in Kakuma." },
+      { name: "UNHAS Support Services", desc: "Ground handling, passenger assistance, baggage handling, and security coordination for UN Humanitarian Air Service." },
+      { name: "Airstrip Maintenance", desc: "Regular inspection, grass cutting, and ensuring operational readiness of airstrip facilities." },
+      { name: "Emergency Response Support", desc: "Rapid deployment support for humanitarian aviation operations." },
+    ]
   }
 ];
 
@@ -66,6 +78,57 @@ export default function ServicesPage() {
         image={heroServices}
       />
 
+      {/* Airstrip Operations Featured Section */}
+      <section className="container-x py-16">
+        <div className="grid gap-12 lg:grid-cols-2 items-center">
+          <div className="reveal">
+            <div className="icon-chip-accent inline-flex mb-4">
+              <i className="fa-solid fa-plane text-2xl" />
+            </div>
+            <h2 className="heading-display">Airstrip & Aviation Services</h2>
+            <p className="mt-4 text-muted-foreground">
+              NATOOT is proud to be contracted with UN-WFP to run airstrip ground operations in Kakuma as 
+              <strong className="text-[var(--accent)]"> UNHAS Operators</strong> (United Nations Humanitarian Air Service).
+            </p>
+            <ul className="mt-6 space-y-3">
+              <li className="flex items-start gap-3">
+                <i className="fa-solid fa-check-circle text-[var(--accent)] mt-1" />
+                <span>Runway maintenance and FOD (Foreign Object Debris) removal</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <i className="fa-solid fa-check-circle text-[var(--accent)] mt-1" />
+                <span>Bush clearing and grass cutting on airstrip grounds</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <i className="fa-solid fa-check-circle text-[var(--accent)] mt-1" />
+                <span>UNHAS passenger and baggage handling services</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <i className="fa-solid fa-check-circle text-[var(--accent)] mt-1" />
+                <span>Security coordination and ground support for humanitarian flights</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <i className="fa-solid fa-check-circle text-[var(--accent)] mt-1" />
+                <span>Emergency response and rapid deployment support</span>
+              </li>
+            </ul>
+            <div className="mt-6 p-4 bg-secondary/30 rounded-xl border-l-4 border-[var(--accent)]">
+              <p className="text-sm font-semibold">🇺🇳 UN-WFP Contract Reference:</p>
+              <p className="text-sm text-muted-foreground">Long-term agreement for airstrip ground operations in Kakuma, supporting UNHAS humanitarian missions.</p>
+            </div>
+          </div>
+          <div className="reveal">
+            <img 
+              src={serviceAirstrip} 
+              alt="UNHAS Airstrip Operations in Kakuma"
+              className="rounded-3xl shadow-[var(--shadow-card)] w-full object-cover h-96"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* All Service Categories */}
       {SERVICE_CATEGORIES.map((category, catIndex) => (
         <section key={category.title} className={`container-x ${catIndex === SERVICE_CATEGORIES.length - 1 ? 'py-20' : 'py-16'} border-b border-[var(--border)] last:border-0`}>
           <div className="text-center reveal">

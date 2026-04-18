@@ -31,6 +31,7 @@ import cleaningSchool from "@/assets/images/cleaning-school.jpeg";
 import cleaningChurch from "@/assets/images/cleaning-church.jpeg";
 import teamManagement from "@/assets/images/team-management.jpeg";
 import teamField from "@/assets/images/team-field.jpeg";
+import serviceAirstrip from "@/assets/images/work/service-airstrip.jpeg";
 
 const HERO_SLIDES = [
   {
@@ -126,6 +127,9 @@ const ALL_SERVICES = [
   { icon: "fa-car", title: "Car Wash", desc: "Professional Vehicle Cleaning", image: supportCarWash, color: "brand" },
   { icon: "fa-leaf", title: "Gardening", desc: "Landscaping & Lawn Maintenance", image: supportGardening, color: "accent" },
   { icon: "fa-tshirt", title: "Laundry Services", desc: "Guest House & Institutional Laundry", image: supportLaundry, color: "brand" },
+  { icon: "fa-plane", title: "Airstrip Operations", desc: "UNHAS Ground Operations & Runway Maintenance", image: serviceAirstrip, color: "brand" },
+
+
 ];
 
 const FACILITIES = [
